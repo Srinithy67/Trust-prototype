@@ -1,99 +1,58 @@
-AI Powered Alternate Credit Scoring
-Problem Statement
+# AI-Powered Alternate Credit Scoring Engine
 
-Millions of individuals and MSMEs lack traditional credit history, making them financially excluded from formal lending systems. This project builds an AI-powered alternate credit scoring engine that leverages behavioral and alternative data signals to assess creditworthiness fairly and transparently.
+An AI-powered credit scoring system designed to improve financial inclusion for individuals and MSMEs with limited traditional credit history. It combines machine learning and alternative behavioral data to assess creditworthiness transparently.
 
-Solution Overview
+## Solution Overview
 
-This system:
+- Uses **XGBoost** to predict default probability.
+- Converts risk probability into a credit score (0–850).
+- Simulates alternative signals such as utility payments, digital transactions, e-commerce activity, and income stability.
+- Uses SMOTE to handle class imbalance.
+- Excludes protected attributes like age from model training.
+- Integrates **Google Gemini** for explanations and interactive underwriting assistance.
 
-Uses machine learning (XGBoost) to predict default probability
+## Architecture
 
-Converts risk probability into a credit score (0–850 scale)
+Data → Feature Engineering → SMOTE → XGBoost Scoring → Credit Score Mapping → Gemini Intelligence Layer → Streamlit Dashboard
 
-Simulates alternative data signals:
+## Core Modules
 
-Utility payment consistency
+### 1. Portfolio Overview (XGBoost)
+- Bulk applicant scoring, portfolio analytics, KPIs, and feature importance.
 
-Digital payment ratio
+### 2. Applicant Explanation (Gemini)
+- Generates plain-English credit explanations.
+- Identifies risk factors and positive signals.
+- Provides actionable improvement recommendations.
+- References applicable lending policies.
 
-E-commerce activity score
+### 3. Underwriter Copilot (Gemini Tool Calling)
+- Investigates applicant profiles and lending decisions.
+- Performs what-if simulations by rerunning XGBoost.
+- Verifies fairness-related model constraints.
+- Scores hypothetical applicant profiles.
+- Displays tool calls, inputs, and actual model outputs for transparency.
 
-Income stability index
+## Tech Stack
 
-Removes protected attributes (e.g., age) to reduce bias
+Python 3.13, Pandas, NumPy, Scikit-learn, XGBoost, SMOTE, Google Gemini API, Streamlit, GitHub, Streamlit Cloud.
 
-Handles class imbalance using SMOTE
+## Key Features
 
-Provides a portfolio-level Streamlit dashboard
+- ML-based credit risk prediction.
+- Alternative data integration.
+- Gemini-powered explanations and tool calling.
+- Interactive credit simulations.
+- Fairness-aware scoring.
+- Portfolio risk dashboard.
 
-Architecture
+## Future Improvements
 
-Data → Feature Engineering → ML Risk Scoring → Credit Score Mapping → Dashboard Visualization
+- Real-time transaction ingestion.
+- SHAP-based explainability.
+- Fairness auditing using Disparate Impact Ratio.
+- REST API and core banking integration.
 
-Modules:
+## Societal Impact
 
-Data ingestion (public dataset)
-
-Alternative data feature simulation
-
-SMOTE balancing
-
-XGBoost scoring engine
-
-Credit score conversion
-
-Streamlit dashboard
-
-Tech Stack
-
-Python 3.13
-
-Pandas / NumPy
-
-Scikit-learn
-
-XGBoost
-
-SMOTE (imbalanced-learn)
-
-Streamlit
-
-GitHub + Streamlit Cloud
-
-How to Run Locally
-pip install -r requirements.txt
-python train_model.py
-streamlit run app.py
-
-Deployment
-
-The application is deployed on Streamlit Cloud.
-
-Key Features
-
-AI-based credit risk scoring
-
-Alternative data integration
-
-Fairness-aware design
-
-Portfolio risk dashboard
-
-Scalable architecture design
-
-Future Improvements
-
-Real-time transaction ingestion
-
-SHAP-based explainability
-
-Fairness auditing metrics (Disparate Impact Ratio)
-
-Production-ready API deployment
-
-Integration with core banking systems
-
-Societal Impact
-
-This system promotes financial inclusion by enabling credit access for underbanked populations using alternative behavioral signals instead of rigid traditional scoring models.
+Promotes financial inclusion by helping lenders assess underbanked individuals and MSMEs through alternative behavioral signals, while making credit decisions more transparent and actionable.
